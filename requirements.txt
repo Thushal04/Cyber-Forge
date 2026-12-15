@@ -1,0 +1,4 @@
+streamlit>=1.36
+ollama>=0.3
+flask>=3.0
+requests>=2.31

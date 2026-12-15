@@ -1,5 +1,6 @@
 ﻿"""CYBER-FORGE engine (Person 1). Lives in engine/engine.py
-UI contract: tree, memory, actions (lists), respond(logs) -> report string."""
+UI contract: tree, memory, actions (lists), redteam (dict), status (dict),
+respond(logs) -> report string, baseline(logs) -> single-model answer."""
 import json, math, os, re, socket, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 import ollama
@@ -22,6 +23,9 @@ WORKER_NODES = [
 CHUNK_LINES = 150
 MIN_CHUNK = 20
 MAX_WORKERS = 9
+NUM_CTX = 8192            # context window for every call (same value = no model reloads)
+MAX_PROMPT_LINES = 150    # most log lines a single worker prompt may carry
+BASELINE_CHARS = 20000    # what a single model gets to read in the "one AI" comparison
 
 tree, memory, actions = [], [], []
 redteam = {}
@@ -42,9 +46,18 @@ def add_memory(role, node, text):
 
 
 def ask(node, prompt):
-    r = ollama.Client(host=node["host"]).chat(
-        model=node["model"], messages=[{"role": "user", "content": prompt}])
-    return r["message"]["content"]
+    """One model call, retried once (a GPU hiccup should not kill the demo)."""
+    last = None
+    for _ in range(2):
+        try:
+            r = ollama.Client(host=node["host"], timeout=300).chat(
+                model=node["model"], messages=[{"role": "user", "content": prompt}],
+                options={"num_ctx": NUM_CTX})
+            return r["message"]["content"]
+        except Exception as e:
+            last = e
+            time.sleep(3)
+    raise last
 
 
 def parse_json(text, fallback):
@@ -55,12 +68,41 @@ def parse_json(text, fallback):
         return fallback
 
 
+# ---------- Log helpers (plain Python, no model) ----------
+EXTERNAL_SRC = re.compile(r"src=(?!10\.)\d{1,3}(?:\.\d{1,3}){3}")
+
+
+def level(line):
+    p = line.split()
+    return p[2] if len(p) > 2 else ""
+
+
+def is_key(line):
+    """ALERT / CRITICAL lines, plus anything coming from an external address."""
+    return level(line) in ("ALERT", "CRITICAL") or bool(EXTERNAL_SRC.search(line))
+
+
+def is_interesting(line):
+    """Everything except routine INFO noise."""
+    return level(line) != "INFO" or bool(EXTERNAL_SRC.search(line))
+
+
+def key_lines(logs):
+    return [l for l in logs.splitlines() if is_key(l)]
+
+
+def fmt_timeline(evidence):
+    out = []
+    for l in evidence.splitlines():
+        p = l.split(" ", 3)
+        out.append(f"* **{p[1]}** `{p[2]}` {p[3]}" if len(p) == 4 else "* " + l)
+    return "\n".join(out)
+
+
 # ---------- Brain ----------
 def triage(logs):
     status["stage"] = "Brain triaging"
-    alerts = [l for l in logs.splitlines()
-              if len(l.split()) > 2 and l.split()[2] in ("ALERT", "CRITICAL")]
-    sample = "\n".join(alerts[:40]) or logs[:3000]
+    sample = "\n".join(key_lines(logs)[:40]) or logs[:3000]
     out = ask(BRAIN_NODE, 'You are an incident commander. Reply ONLY with JSON '
               '{"severity": 1-5, "summary": "..."}.\nAlerts:\n' + sample)
     result = parse_json(out, {"severity": 4})
@@ -80,12 +122,16 @@ def _chunk_worker(role, persona, chunk, i, parent):
     node = WORKER_NODES[i % len(WORKER_NODES)]
     name = f"worker-{i + 1}@{node['name']}"
     log_tree(parent, name, "log chunk")
-    prompt = (f"You are a {persona}. From these logs, list ONLY suspicious events and the "
-              "likely attack steps, in 3-5 short bullets:\n" + "\n".join(chunk))
-    try:
-        out = ask(node, prompt)
-    except Exception:                           # remote laptop down? fall back to local
-        out = ask(WORKER_NODES[0], prompt)
+    lines = [l for l in chunk if is_interesting(l)][:MAX_PROMPT_LINES]
+    if not lines:
+        out = "No suspicious events in this chunk."
+    else:
+        prompt = (f"You are a {persona}. From these logs, list ONLY suspicious events and the "
+                  "likely attack steps, in 3-5 short bullets:\n" + "\n".join(lines))
+        try:
+            out = ask(node, prompt)
+        except Exception:                       # remote laptop down? fall back to local
+            out = ask(WORKER_NODES[0], prompt)
     add_memory(role, name, out)
     return out
 
@@ -101,15 +147,17 @@ def scale_and_run(role, persona, logs):
     with ThreadPoolExecutor(max_workers=len(chunks)) as ex:
         results = list(ex.map(
             lambda a: _chunk_worker(role, persona, a[1], a[0], scale_node), enumerate(chunks)))
+    results = [r for r in results if not r.startswith("No suspicious")] or results[:1]
     return ask(BRAIN_NODE, f"Merge these {role} findings into one short list of bullets:\n"
                + "\n---\n".join(results))
 
 
 def network_agent(logs):
-    lines = [l for l in logs.splitlines() if any(k in l for k in ("ALERT", "CRITICAL", "WARN"))]
+    key = key_lines(logs)
+    warn = [l for l in logs.splitlines() if level(l) == "WARN" and l not in key]
     out = ask(WORKER_NODES[0], "You are a network analyst. From these alerts, identify the attacker IP, "
               "lateral movement between hosts, and data exfiltration. 3-5 short bullets:\n"
-              + "\n".join(lines[:200]))
+              + "\n".join((key + warn[:60])[:MAX_PROMPT_LINES]))
     add_memory("Network-Agent", "Network-Agent", out)
     return out
 
@@ -153,10 +201,8 @@ def _attack(app_path):
             os.remove(db)
     except OSError:
         pass
-    # Do not set Werkzeug's internal reloader variables here.  Setting
-    # WERKZEUG_RUN_MAIN without its matching server file descriptor makes
-    # Flask crash with KeyError: 'WERKZEUG_SERVER_FD'.  Flask manages these
-    # values itself when debug mode starts its child process.
+    # Never set Werkzeug's internal reloader variables: that crashes Flask with
+    # KeyError: 'WERKZEUG_SERVER_FD'. Flask manages them itself in debug mode.
     env = os.environ.copy()
     env.pop("WERKZEUG_RUN_MAIN", None)
     env.pop("WERKZEUG_SERVER_FD", None)
@@ -253,8 +299,7 @@ def run_incident(logs, code_path=CODE_PATH, require_approval=False):
     status.update(stage="Brain triaging", approval=None)
     triage(logs)
     # Ground truth: the real alert lines, so agents can't invent facts
-    evidence = "\n".join(l for l in logs.splitlines()
-                         if len(l.split()) > 2 and l.split()[2] in ("ALERT", "CRITICAL"))[:6000]
+    evidence = "\n".join(key_lines(logs))[:6000]
 
     status["stage"] = "Investigating"
     log_tree("Brain", "Log-Forensics", "find entry point")
@@ -294,13 +339,14 @@ def run_incident(logs, code_path=CODE_PATH, require_approval=False):
 
     status["stage"] = "Writing report"
     log_tree("Brain", "Comms-Agent", "write incident report")
-    narrative = ask(BRAIN_NODE,
-                    "Write ONLY two markdown sections: '## Summary' (2-3 sentences) and '## Timeline' "
-                    "(bullets: time, host, what happened). Use ONLY hosts, IPs, accounts and times from the "
-                    "EVIDENCE. Only name the external IP as the actor when that exact log line contains it; "
-                    "otherwise just describe what happened on the host. "
-                    "No placeholders. Do not invent anything.\n\nEVIDENCE:\n" + evidence +
-                    "\n\nVERIFIED FINDINGS:\n" + verified)
+    summary = ask(BRAIN_NODE,
+                  "Write 2-3 plain sentences summarising this incident for management. No headings, no "
+                  "bullets. Use ONLY hosts, IPs and accounts that appear in the EVIDENCE. Name the external "
+                  "IP only as the source of the web-portal attack and the data transfer. Do not invent "
+                  "anything.\n\nEVIDENCE:\n" + evidence + "\n\nVERIFIED FINDINGS:\n" + verified)
+    summary = summary.split("## Timeline")[0].strip()
+    summary = re.sub(r"^#+\s*Summary\s*", "", summary, flags=re.I).strip()
+    narrative = "## Summary\n" + summary + "\n\n## Timeline\n" + fmt_timeline(evidence)
     hosts = sorted(set(re.findall(r"\b[A-Z]+(?:-[A-Z0-9]+)+\b", evidence)))
     ips = sorted({ip for ip in re.findall(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", evidence)
                   if not ip.startswith("10.")})
@@ -313,7 +359,7 @@ def run_incident(logs, code_path=CODE_PATH, require_approval=False):
         patch_section = "- Patch generated; automated re-attack could not be completed.\n"
     vuln_line = next((l.strip() for l in code.splitlines()
                       if "SELECT" in l and ("+" in l or "{" in l or "%" in l)), "")
-    cwe = "CWE-89 (SQL Injection)" if "sql" in audit.lower() else "Vulnerability"
+    cwe = "CWE-89 (SQL Injection)" if ("sql" in audit.lower() or "SELECT" in vuln_line) else "Vulnerability"
     root_cause = (f"**{cwe}** in `/patient/search`: user input is placed directly into the SQL query.\n\n"
                   f"```python\n{vuln_line}\n```") if vuln_line else audit.strip()
     contain = "\n".join(f"{i + 1}. {a}" for i, a in enumerate(actions))
@@ -339,7 +385,18 @@ def respond(logs):
     return run_incident(logs)
 
 
+def baseline(logs):
+    """The 'why one AI fails' comparison: ONE small model, no swarm, reads what fits in its window."""
+    return ask(WORKER_NODES[0], "You are a security analyst. Write an incident report (summary, timeline, "
+               "affected systems, root cause, containment) for these logs:\n" + logs[:BASELINE_CHARS])
+
+
 if __name__ == "__main__":
-    path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(DATA, "attack_logs_100.txt")
-    print(respond(open(path, encoding="utf-8").read()))
-    print("\nRED-TEAM RESULT:", redteam)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    path = args[0] if args else os.path.join(DATA, "attack_logs_100.txt")
+    text = open(path, encoding="utf-8").read()
+    if "--baseline" in sys.argv:
+        print(baseline(text))
+    else:
+        print(respond(text))
+        print("\nRED-TEAM RESULT:", redteam)

@@ -1,3 +1,5 @@
 __pycache__/
 venv/
 .env
+*.db
+data/patched_by_agent.py
