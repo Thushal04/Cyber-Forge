@@ -1,0 +1,500 @@
+2026-12-15 02:00:04 INFO HIS-DB01 auth: login success user=dr.rao src=10.0.0.57
+2026-12-15 02:00:06 INFO HIS-DB01 auth: logout user=lab.tech1
+2026-12-15 02:00:12 WARN AD-DC01 auth: single failed login user=billing.sam src=10.0.0.58
+2026-12-15 02:00:16 INFO DOC-PC-03 auth: logout user=dr.rao
+2026-12-15 02:00:18 WARN BACKUP-SRV auth: single failed login user=admin src=10.0.0.73
+2026-12-15 02:00:20 INFO BILLING-PC-01 http: GET /patient/records 200 user=dr.rao
+2026-12-15 02:00:24 INFO BILLING-PC-01 auth: login success user=admin src=10.0.0.156
+2026-12-15 02:00:27 INFO HIS-DB01 dns: query hospital-update.local resolved
+2026-12-15 02:00:28 INFO PACS-SRV system: service health check OK
+2026-12-15 02:00:34 INFO BILLING-PC-01 auth: logout user=lab.tech1
+2026-12-15 02:00:40 INFO HIS-DB01 auth: login success user=nurse.meena src=10.0.0.199
+2026-12-15 02:00:43 INFO NURSE-PC-12 auth: login success user=dr.rao src=10.0.0.99
+2026-12-15 02:00:46 WARN WEB-PORTAL auth: 40 failed logins user=admin src=185.220.101.47
+2026-12-15 02:00:50 WARN BILLING-PC-01 auth: single failed login user=nurse.meena src=10.0.0.96
+2026-12-15 02:00:53 INFO DOC-PC-03 http: GET /patient/records 200 user=dr.rao
+2026-12-15 02:00:59 INFO AD-DC01 http: GET /patient/records 200 user=nurse.meena
+2026-12-15 02:01:03 INFO DOC-PC-03 system: service health check OK
+2026-12-15 02:01:09 INFO HIS-DB01 backup: scheduled job completed
+2026-12-15 02:01:12 INFO DOC-PC-03 system: service health check OK
+2026-12-15 02:01:17 WARN BILLING-PC-01 auth: single failed login user=nurse.meena src=10.0.0.169
+2026-12-15 02:01:21 INFO WEB-PORTAL system: service health check OK
+2026-12-15 02:01:23 INFO AD-DC01 http: GET /patient/records 200 user=lab.tech1
+2026-12-15 02:01:29 INFO BACKUP-SRV auth: logout user=lab.tech1
+2026-12-15 02:01:32 INFO NURSE-PC-07 http: GET /patient/records 200 user=lab.tech1
+2026-12-15 02:01:33 INFO HIS-DB01 dns: query hospital-update.local resolved
+2026-12-15 02:01:39 INFO BACKUP-SRV http: GET /patient/records 200 user=lab.tech1
+2026-12-15 02:01:43 INFO WEB-PORTAL system: service health check OK
+2026-12-15 02:01:48 INFO HIS-DB01 dns: query hospital-update.local resolved
+2026-12-15 02:01:53 INFO DOC-PC-03 dns: query hospital-update.local resolved
+2026-12-15 02:01:56 INFO NURSE-PC-07 system: service health check OK
+2026-12-15 02:02:02 WARN DOC-PC-03 auth: single failed login user=lab.tech1 src=10.0.0.197
+2026-12-15 02:02:04 INFO PACS-SRV auth: logout user=admin
+2026-12-15 02:02:09 INFO NURSE-PC-12 auth: logout user=nurse.meena
+2026-12-15 02:02:11 INFO AD-DC01 auth: logout user=dr.rao
+2026-12-15 02:02:14 INFO HIS-DB01 system: service health check OK
+2026-12-15 02:02:17 INFO HIS-DB01 http: GET /patient/records 200 user=nurse.meena
+2026-12-15 02:02:18 INFO WEB-PORTAL auth: login success user=dr.rao src=10.0.0.196
+2026-12-15 02:02:23 INFO NURSE-PC-07 dns: query hospital-update.local resolved
+2026-12-15 02:02:27 INFO NURSE-PC-07 auth: logout user=admin
+2026-12-15 02:02:32 INFO NURSE-PC-12 system: service health check OK
+2026-12-15 02:02:38 WARN NURSE-PC-12 auth: single failed login user=admin src=10.0.0.104
+2026-12-15 02:02:44 WARN BILLING-PC-01 auth: single failed login user=billing.sam src=10.0.0.134
+2026-12-15 02:02:48 INFO NURSE-PC-12 auth: login success user=nurse.meena src=10.0.0.18
+2026-12-15 02:02:51 INFO AD-DC01 auth: login success user=nurse.meena src=10.0.0.152
+2026-12-15 02:02:53 INFO WEB-PORTAL auth: login success user=admin src=185.220.101.47
+2026-12-15 02:02:54 INFO HIS-DB01 auth: login success user=nurse.meena src=10.0.0.19
+2026-12-15 02:02:55 INFO BILLING-PC-01 dns: query hospital-update.local resolved
+2026-12-15 02:02:57 INFO WEB-PORTAL backup: scheduled job completed
+2026-12-15 02:02:59 WARN WEB-PORTAL auth: single failed login user=nurse.meena src=10.0.0.123
+2026-12-15 02:03:03 INFO PACS-SRV http: GET /patient/records 200 user=dr.rao
+2026-12-15 02:03:07 INFO BACKUP-SRV backup: scheduled job completed
+2026-12-15 02:03:13 INFO PACS-SRV auth: login success user=dr.rao src=10.0.0.105
+2026-12-15 02:03:19 ALERT WEB-PORTAL http: GET /patient/search?id=1' OR '1'='1 -- (SQL injection) src=185.220.101.47
+2026-12-15 02:03:22 INFO PACS-SRV dns: query hospital-update.local resolved
+2026-12-15 02:03:24 INFO WEB-PORTAL auth: logout user=nurse.meena
+2026-12-15 02:03:26 INFO WEB-PORTAL backup: scheduled job completed
+2026-12-15 02:03:30 INFO AD-DC01 dns: query hospital-update.local resolved
+2026-12-15 02:03:36 ALERT WEB-PORTAL upload: shell.php uploaded to /uploads src=185.220.101.47
+2026-12-15 02:03:41 INFO HIS-DB01 dns: query hospital-update.local resolved
+2026-12-15 02:03:43 INFO BACKUP-SRV http: GET /patient/records 200 user=billing.sam
+2026-12-15 02:03:45 INFO BACKUP-SRV dns: query hospital-update.local resolved
+2026-12-15 02:03:49 INFO BACKUP-SRV auth: login success user=admin src=10.0.0.118
+2026-12-15 02:03:52 INFO AD-DC01 system: service health check OK
+2026-12-15 02:03:54 INFO NURSE-PC-12 backup: scheduled job completed
+2026-12-15 02:04:00 INFO HIS-DB01 auth: logout user=admin
+2026-12-15 02:04:01 INFO WEB-PORTAL auth: logout user=lab.tech1
+2026-12-15 02:04:03 INFO AD-DC01 auth: login success user=dr.rao src=10.0.0.49
+2026-12-15 02:04:04 INFO PACS-SRV auth: logout user=nurse.meena
+2026-12-15 02:04:05 INFO NURSE-PC-12 auth: logout user=lab.tech1
+2026-12-15 02:04:06 INFO PACS-SRV auth: logout user=billing.sam
+2026-12-15 02:04:11 INFO AD-DC01 auth: logout user=admin
+2026-12-15 02:04:13 WARN WEB-PORTAL process: cmd.exe spawned by w3wp.exe
+2026-12-15 02:04:19 WARN BILLING-PC-01 auth: single failed login user=nurse.meena src=10.0.0.69
+2026-12-15 02:04:23 INFO DOC-PC-03 http: GET /patient/records 200 user=billing.sam
+2026-12-15 02:04:24 INFO WEB-PORTAL auth: login success user=lab.tech1 src=10.0.0.146
+2026-12-15 02:04:25 INFO AD-DC01 auth: login success user=nurse.meena src=10.0.0.131
+2026-12-15 02:04:28 INFO BILLING-PC-01 http: GET /patient/records 200 user=dr.rao
+2026-12-15 02:04:31 INFO NURSE-PC-07 backup: scheduled job completed
+2026-12-15 02:04:37 INFO AD-DC01 backup: scheduled job completed
+2026-12-15 02:04:42 INFO PACS-SRV backup: scheduled job completed
+2026-12-15 02:04:43 INFO AD-DC01 auth: login success user=nurse.meena src=10.0.0.71
+2026-12-15 02:04:46 INFO NURSE-PC-12 auth: logout user=admin
+2026-12-15 02:04:52 WARN DOC-PC-03 auth: single failed login user=lab.tech1 src=10.0.0.127
+2026-12-15 02:04:55 INFO HIS-DB01 dns: query hospital-update.local resolved
+2026-12-15 02:04:59 INFO DOC-PC-03 dns: query hospital-update.local resolved
+2026-12-15 02:05:02 INFO NURSE-PC-07 dns: query hospital-update.local resolved
+2026-12-15 02:05:08 INFO AD-DC01 system: service health check OK
+2026-12-15 02:05:09 INFO PACS-SRV auth: login success user=nurse.meena src=10.0.0.141
+2026-12-15 02:05:10 INFO BILLING-PC-01 dns: query hospital-update.local resolved
+2026-12-15 02:05:12 INFO NURSE-PC-07 system: service health check OK
+2026-12-15 02:05:15 INFO HIS-DB01 dns: query hospital-update.local resolved
+2026-12-15 02:05:21 INFO PACS-SRV http: GET /patient/records 200 user=admin
+2026-12-15 02:05:25 INFO NURSE-PC-07 auth: logout user=nurse.meena
+2026-12-15 02:05:27 INFO HIS-DB01 system: service health check OK
+2026-12-15 02:05:30 INFO BACKUP-SRV dns: query hospital-update.local resolved
+2026-12-15 02:05:32 INFO PACS-SRV dns: query hospital-update.local resolved
+2026-12-15 02:05:36 INFO NURSE-PC-12 http: GET /patient/records 200 user=billing.sam
+2026-12-15 02:05:39 INFO NURSE-PC-12 dns: query hospital-update.local resolved
+2026-12-15 02:05:45 INFO BACKUP-SRV http: GET /patient/records 200 user=admin
+2026-12-15 02:05:46 INFO DOC-PC-03 dns: query hospital-update.local resolved
+2026-12-15 02:05:51 INFO AD-DC01 system: service health check OK
+2026-12-15 02:05:52 INFO NURSE-PC-07 backup: scheduled job completed
+2026-12-15 02:05:53 INFO BACKUP-SRV auth: login success user=admin src=10.0.0.188
+2026-12-15 02:05:56 INFO AD-DC01 system: service health check OK
+2026-12-15 02:06:01 INFO DOC-PC-03 http: GET /patient/records 200 user=dr.rao
+2026-12-15 02:06:05 INFO AD-DC01 auth: login success user=lab.tech1 src=10.0.0.177
+2026-12-15 02:06:11 WARN NURSE-PC-12 auth: single failed login user=admin src=10.0.0.112
+2026-12-15 02:06:12 WARN BILLING-PC-01 auth: single failed login user=lab.tech1 src=10.0.0.82
+2026-12-15 02:06:18 INFO PACS-SRV dns: query hospital-update.local resolved
+2026-12-15 02:06:21 WARN BACKUP-SRV auth: single failed login user=admin src=10.0.0.105
+2026-12-15 02:06:27 INFO AD-DC01 backup: scheduled job completed
+2026-12-15 02:06:31 WARN BACKUP-SRV auth: single failed login user=nurse.meena src=10.0.0.159
+2026-12-15 02:06:36 INFO BACKUP-SRV backup: scheduled job completed
+2026-12-15 02:06:39 INFO NURSE-PC-12 backup: scheduled job completed
+2026-12-15 02:06:44 ALERT DOC-PC-03 process: powershell -enc JABzAD0ATgBlAHcA... (encoded command)
+2026-12-15 02:06:50 INFO WEB-PORTAL backup: scheduled job completed
+2026-12-15 02:06:56 INFO AD-DC01 http: GET /patient/records 200 user=billing.sam
+2026-12-15 02:06:58 WARN PACS-SRV auth: single failed login user=admin src=10.0.0.133
+2026-12-15 02:07:04 WARN BILLING-PC-01 auth: single failed login user=dr.rao src=10.0.0.194
+2026-12-15 02:07:06 WARN DOC-PC-03 auth: single failed login user=nurse.meena src=10.0.0.52
+2026-12-15 02:07:08 INFO HIS-DB01 auth: login success user=nurse.meena src=10.0.0.123
+2026-12-15 02:07:13 INFO PACS-SRV dns: query hospital-update.local resolved
+2026-12-15 02:07:19 INFO NURSE-PC-12 auth: logout user=billing.sam
+2026-12-15 02:07:23 INFO NURSE-PC-07 http: GET /patient/records 200 user=dr.rao
+2026-12-15 02:07:24 INFO BACKUP-SRV dns: query hospital-update.local resolved
+2026-12-15 02:07:30 ALERT AD-DC01 account: new admin account svc_backup2 created
+2026-12-15 02:07:35 INFO HIS-DB01 system: service health check OK
+2026-12-15 02:07:36 INFO NURSE-PC-07 system: service health check OK
+2026-12-15 02:07:41 INFO BILLING-PC-01 auth: logout user=billing.sam
+2026-12-15 02:07:47 INFO BACKUP-SRV auth: logout user=lab.tech1
+2026-12-15 02:07:49 WARN WEB-PORTAL auth: single failed login user=billing.sam src=10.0.0.68
+2026-12-15 02:07:51 INFO DOC-PC-03 dns: query hospital-update.local resolved
+2026-12-15 02:07:57 INFO DOC-PC-03 http: GET /patient/records 200 user=billing.sam
+2026-12-15 02:08:03 INFO NURSE-PC-12 backup: scheduled job completed
+2026-12-15 02:08:06 INFO PACS-SRV auth: logout user=nurse.meena
+2026-12-15 02:08:08 INFO NURSE-PC-07 system: service health check OK
+2026-12-15 02:08:12 INFO BILLING-PC-01 system: service health check OK
+2026-12-15 02:08:16 INFO NURSE-PC-12 auth: login success user=billing.sam src=10.0.0.101
+2026-12-15 02:08:21 WARN HIS-DB01 auth: single failed login user=lab.tech1 src=10.0.0.99
+2026-12-15 02:08:25 INFO BILLING-PC-01 auth: login success user=admin src=10.0.0.194
+2026-12-15 02:08:29 ALERT HIS-DB01 smb: lateral login from WEB-PORTAL using svc_backup2
+2026-12-15 02:08:33 INFO AD-DC01 auth: logout user=lab.tech1
+2026-12-15 02:08:37 INFO DOC-PC-03 http: GET /patient/records 200 user=billing.sam
+2026-12-15 02:08:38 INFO BILLING-PC-01 system: service health check OK
+2026-12-15 02:08:40 INFO WEB-PORTAL dns: query hospital-update.local resolved
+2026-12-15 02:08:45 INFO BACKUP-SRV auth: login success user=lab.tech1 src=10.0.0.146
+2026-12-15 02:08:51 INFO PACS-SRV auth: login success user=billing.sam src=10.0.0.36
+2026-12-15 02:08:55 INFO HIS-DB01 http: GET /patient/records 200 user=admin
+2026-12-15 02:08:58 INFO WEB-PORTAL http: GET /patient/records 200 user=admin
+2026-12-15 02:09:02 INFO BACKUP-SRV backup: scheduled job completed
+2026-12-15 02:09:06 INFO AD-DC01 auth: login success user=dr.rao src=10.0.0.91
+2026-12-15 02:09:08 WARN PACS-SRV auth: single failed login user=dr.rao src=10.0.0.195
+2026-12-15 02:09:09 INFO NURSE-PC-12 http: GET /patient/records 200 user=dr.rao
+2026-12-15 02:09:11 INFO NURSE-PC-07 http: GET /patient/records 200 user=billing.sam
+2026-12-15 02:09:12 INFO NURSE-PC-12 auth: logout user=billing.sam
+2026-12-15 02:09:15 INFO BILLING-PC-01 dns: query hospital-update.local resolved
+2026-12-15 02:09:20 WARN PACS-SRV auth: single failed login user=nurse.meena src=10.0.0.81
+2026-12-15 02:09:21 INFO HIS-DB01 auth: logout user=admin
+2026-12-15 02:09:27 INFO BACKUP-SRV system: service health check OK
+2026-12-15 02:09:32 WARN NURSE-PC-12 auth: single failed login user=dr.rao src=10.0.0.180
+2026-12-15 02:09:35 INFO PACS-SRV dns: query hospital-update.local resolved
+2026-12-15 02:09:38 INFO BACKUP-SRV auth: logout user=admin
+2026-12-15 02:09:43 WARN BILLING-PC-01 auth: single failed login user=dr.rao src=10.0.0.109
+2026-12-15 02:09:47 INFO BACKUP-SRV auth: login success user=admin src=10.0.0.164
+2026-12-15 02:09:51 WARN NURSE-PC-07 auth: single failed login user=billing.sam src=10.0.0.47
+2026-12-15 02:09:57 INFO DOC-PC-03 auth: logout user=lab.tech1
+2026-12-15 02:10:01 INFO BACKUP-SRV system: service health check OK
+2026-12-15 02:10:04 INFO NURSE-PC-12 dns: query hospital-update.local resolved
+2026-12-15 02:10:08 INFO WEB-PORTAL http: GET /patient/records 200 user=lab.tech1
+2026-12-15 02:10:14 INFO BILLING-PC-01 system: service health check OK
+2026-12-15 02:10:17 INFO WEB-PORTAL http: GET /patient/records 200 user=nurse.meena
+2026-12-15 02:10:20 INFO DOC-PC-03 backup: scheduled job completed
+2026-12-15 02:10:23 INFO HIS-DB01 auth: logout user=lab.tech1
+2026-12-15 02:10:24 INFO BACKUP-SRV http: GET /patient/records 200 user=billing.sam
+2026-12-15 02:10:26 WARN WEB-PORTAL auth: single failed login user=billing.sam src=10.0.0.116
+2026-12-15 02:10:27 INFO DOC-PC-03 auth: login success user=nurse.meena src=10.0.0.105
+2026-12-15 02:10:33 INFO DOC-PC-03 http: GET /patient/records 200 user=lab.tech1
+2026-12-15 02:10:37 INFO AD-DC01 auth: logout user=admin
+2026-12-15 02:10:43 INFO BILLING-PC-01 auth: logout user=admin
+2026-12-15 02:10:47 INFO DOC-PC-03 backup: scheduled job completed
+2026-12-15 02:10:48 WARN NURSE-PC-12 auth: single failed login user=admin src=10.0.0.32
+2026-12-15 02:10:54 INFO NURSE-PC-07 auth: logout user=nurse.meena
+2026-12-15 02:11:00 INFO DOC-PC-03 system: service health check OK
+2026-12-15 02:11:05 INFO DOC-PC-03 auth: logout user=dr.rao
+2026-12-15 02:11:08 INFO BILLING-PC-01 http: GET /patient/records 200 user=nurse.meena
+2026-12-15 02:11:09 WARN AD-DC01 auth: single failed login user=nurse.meena src=10.0.0.72
+2026-12-15 02:11:10 INFO AD-DC01 auth: login success user=admin src=10.0.0.180
+2026-12-15 02:11:12 WARN WEB-PORTAL auth: single failed login user=dr.rao src=10.0.0.5
+2026-12-15 02:11:17 INFO WEB-PORTAL backup: scheduled job completed
+2026-12-15 02:11:20 INFO HIS-DB01 http: GET /patient/records 200 user=admin
+2026-12-15 02:11:21 INFO PACS-SRV dns: query hospital-update.local resolved
+2026-12-15 02:11:22 INFO HIS-DB01 auth: logout user=nurse.meena
+2026-12-15 02:11:27 INFO PACS-SRV backup: scheduled job completed
+2026-12-15 02:11:32 INFO BACKUP-SRV dns: query hospital-update.local resolved
+2026-12-15 02:11:37 INFO AD-DC01 http: GET /patient/records 200 user=billing.sam
+2026-12-15 02:11:41 INFO BACKUP-SRV backup: scheduled job completed
+2026-12-15 02:11:46 INFO PACS-SRV auth: login success user=nurse.meena src=10.0.0.162
+2026-12-15 02:11:48 INFO PACS-SRV backup: scheduled job completed
+2026-12-15 02:11:50 INFO PACS-SRV auth: logout user=nurse.meena
+2026-12-15 02:11:54 INFO WEB-PORTAL system: service health check OK
+2026-12-15 02:11:56 INFO DOC-PC-03 backup: scheduled job completed
+2026-12-15 02:12:02 INFO DOC-PC-03 http: GET /patient/records 200 user=lab.tech1
+2026-12-15 02:12:04 INFO PACS-SRV system: service health check OK
+2026-12-15 02:12:10 INFO DOC-PC-03 http: GET /patient/records 200 user=nurse.meena
+2026-12-15 02:12:11 INFO DOC-PC-03 http: GET /patient/records 200 user=lab.tech1
+2026-12-15 02:12:16 INFO WEB-PORTAL backup: scheduled job completed
+2026-12-15 02:12:22 INFO BACKUP-SRV backup: scheduled job completed
+2026-12-15 02:12:27 INFO WEB-PORTAL system: service health check OK
+2026-12-15 02:12:28 INFO BILLING-PC-01 system: service health check OK
+2026-12-15 02:12:29 INFO NURSE-PC-12 auth: login success user=lab.tech1 src=10.0.0.152
+2026-12-15 02:12:30 INFO DOC-PC-03 dns: query hospital-update.local resolved
+2026-12-15 02:12:32 INFO AD-DC01 system: service health check OK
+2026-12-15 02:12:34 INFO BACKUP-SRV auth: logout user=billing.sam
+2026-12-15 02:12:38 INFO BACKUP-SRV backup: scheduled job completed
+2026-12-15 02:12:44 INFO NURSE-PC-07 auth: login success user=admin src=10.0.0.107
+2026-12-15 02:12:50 INFO DOC-PC-03 system: service health check OK
+2026-12-15 02:12:55 INFO WEB-PORTAL auth: login success user=dr.rao src=10.0.0.82
+2026-12-15 02:12:58 INFO PACS-SRV backup: scheduled job completed
+2026-12-15 02:12:59 WARN AD-DC01 auth: single failed login user=billing.sam src=10.0.0.107
+2026-12-15 02:13:00 INFO AD-DC01 http: GET /patient/records 200 user=admin
+2026-12-15 02:13:04 WARN WEB-PORTAL auth: single failed login user=dr.rao src=10.0.0.54
+2026-12-15 02:13:07 INFO NURSE-PC-07 auth: logout user=admin
+2026-12-15 02:13:13 INFO PACS-SRV system: service health check OK
+2026-12-15 02:13:18 INFO NURSE-PC-12 dns: query hospital-update.local resolved
+2026-12-15 02:13:23 INFO AD-DC01 auth: login success user=billing.sam src=10.0.0.25
+2026-12-15 02:13:25 INFO PACS-SRV dns: query hospital-update.local resolved
+2026-12-15 02:13:31 INFO NURSE-PC-07 dns: query hospital-update.local resolved
+2026-12-15 02:13:34 INFO DOC-PC-03 auth: logout user=billing.sam
+2026-12-15 02:13:38 INFO WEB-PORTAL http: GET /patient/records 200 user=lab.tech1
+2026-12-15 02:13:42 INFO AD-DC01 http: GET /patient/records 200 user=nurse.meena
+2026-12-15 02:13:45 INFO BACKUP-SRV dns: query hospital-update.local resolved
+2026-12-15 02:13:48 INFO HIS-DB01 dns: query hospital-update.local resolved
+2026-12-15 02:13:51 INFO WEB-PORTAL dns: query hospital-update.local resolved
+2026-12-15 02:13:56 INFO BILLING-PC-01 system: service health check OK
+2026-12-15 02:14:01 INFO WEB-PORTAL system: service health check OK
+2026-12-15 02:14:07 INFO BACKUP-SRV http: GET /patient/records 200 user=nurse.meena
+2026-12-15 02:14:11 INFO BILLING-PC-01 auth: login success user=billing.sam src=10.0.0.182
+2026-12-15 02:14:15 INFO NURSE-PC-07 system: service health check OK
+2026-12-15 02:14:17 INFO BILLING-PC-01 auth: logout user=dr.rao
+2026-12-15 02:14:18 INFO WEB-PORTAL auth: logout user=dr.rao
+2026-12-15 02:14:20 INFO NURSE-PC-07 system: service health check OK
+2026-12-15 02:14:23 INFO BACKUP-SRV backup: scheduled job completed
+2026-12-15 02:14:29 INFO AD-DC01 dns: query hospital-update.local resolved
+2026-12-15 02:14:35 WARN WEB-PORTAL auth: single failed login user=lab.tech1 src=10.0.0.11
+2026-12-15 02:14:40 INFO NURSE-PC-12 auth: login success user=admin src=10.0.0.60
+2026-12-15 02:14:46 INFO BACKUP-SRV auth: login success user=dr.rao src=10.0.0.196
+2026-12-15 02:14:52 WARN PACS-SRV auth: single failed login user=billing.sam src=10.0.0.44
+2026-12-15 02:14:58 INFO HIS-DB01 backup: scheduled job completed
+2026-12-15 02:14:59 INFO BILLING-PC-01 backup: scheduled job completed
+2026-12-15 02:15:01 INFO AD-DC01 http: GET /patient/records 200 user=billing.sam
+2026-12-15 02:15:07 INFO NURSE-PC-07 dns: query hospital-update.local resolved
+2026-12-15 02:15:08 INFO BACKUP-SRV auth: logout user=lab.tech1
+2026-12-15 02:15:10 INFO NURSE-PC-07 system: service health check OK
+2026-12-15 02:15:16 INFO WEB-PORTAL backup: scheduled job completed
+2026-12-15 02:15:17 INFO WEB-PORTAL dns: query hospital-update.local resolved
+2026-12-15 02:15:22 INFO PACS-SRV http: GET /patient/records 200 user=billing.sam
+2026-12-15 02:15:27 INFO BACKUP-SRV backup: scheduled job completed
+2026-12-15 02:15:30 INFO BACKUP-SRV http: GET /patient/records 200 user=billing.sam
+2026-12-15 02:15:32 INFO BILLING-PC-01 system: service health check OK
+2026-12-15 02:15:38 INFO HIS-DB01 backup: scheduled job completed
+2026-12-15 02:15:39 INFO HIS-DB01 auth: logout user=lab.tech1
+2026-12-15 02:15:43 INFO DOC-PC-03 dns: query hospital-update.local resolved
+2026-12-15 02:15:46 INFO NURSE-PC-12 http: GET /patient/records 200 user=lab.tech1
+2026-12-15 02:15:52 INFO NURSE-PC-07 dns: query hospital-update.local resolved
+2026-12-15 02:15:58 INFO DOC-PC-03 auth: login success user=billing.sam src=10.0.0.10
+2026-12-15 02:16:03 INFO NURSE-PC-07 backup: scheduled job completed
+2026-12-15 02:16:06 WARN BACKUP-SRV auth: single failed login user=nurse.meena src=10.0.0.53
+2026-12-15 02:16:08 INFO AD-DC01 dns: query hospital-update.local resolved
+2026-12-15 02:16:13 INFO NURSE-PC-07 backup: scheduled job completed
+2026-12-15 02:16:16 WARN BILLING-PC-01 auth: single failed login user=dr.rao src=10.0.0.121
+2026-12-15 02:16:17 INFO NURSE-PC-12 http: GET /patient/records 200 user=billing.sam
+2026-12-15 02:16:20 INFO BACKUP-SRV auth: login success user=dr.rao src=10.0.0.69
+2026-12-15 02:16:25 INFO WEB-PORTAL auth: login success user=admin src=10.0.0.174
+2026-12-15 02:16:31 WARN DOC-PC-03 auth: single failed login user=lab.tech1 src=10.0.0.99
+2026-12-15 02:16:37 INFO PACS-SRV backup: scheduled job completed
+2026-12-15 02:16:38 INFO AD-DC01 auth: logout user=admin
+2026-12-15 02:16:40 WARN PACS-SRV auth: single failed login user=billing.sam src=10.0.0.181
+2026-12-15 02:16:43 WARN BACKUP-SRV auth: single failed login user=dr.rao src=10.0.0.37
+2026-12-15 02:16:44 INFO DOC-PC-03 auth: login success user=billing.sam src=10.0.0.31
+2026-12-15 02:16:45 ALERT PACS-SRV smb: lateral login from WEB-PORTAL using svc_backup2
+2026-12-15 02:16:47 INFO NURSE-PC-07 auth: logout user=billing.sam
+2026-12-15 02:16:50 WARN AD-DC01 auth: single failed login user=billing.sam src=10.0.0.152
+2026-12-15 02:16:56 WARN NURSE-PC-07 auth: single failed login user=billing.sam src=10.0.0.169
+2026-12-15 02:16:57 INFO WEB-PORTAL dns: query hospital-update.local resolved
+2026-12-15 02:17:00 INFO BILLING-PC-01 auth: login success user=nurse.meena src=10.0.0.115
+2026-12-15 02:17:04 INFO BILLING-PC-01 http: GET /patient/records 200 user=dr.rao
+2026-12-15 02:17:07 INFO BILLING-PC-01 auth: logout user=dr.rao
+2026-12-15 02:17:10 INFO PACS-SRV http: GET /patient/records 200 user=billing.sam
+2026-12-15 02:17:16 INFO HIS-DB01 http: GET /patient/records 200 user=dr.rao
+2026-12-15 02:17:18 INFO NURSE-PC-12 http: GET /patient/records 200 user=dr.rao
+2026-12-15 02:17:23 INFO NURSE-PC-12 http: GET /patient/records 200 user=nurse.meena
+2026-12-15 02:17:25 INFO HIS-DB01 dns: query hospital-update.local resolved
+2026-12-15 02:17:27 INFO DOC-PC-03 auth: logout user=nurse.meena
+2026-12-15 02:17:33 INFO HIS-DB01 dns: query hospital-update.local resolved
+2026-12-15 02:17:36 INFO NURSE-PC-12 dns: query hospital-update.local resolved
+2026-12-15 02:17:37 INFO DOC-PC-03 http: GET /patient/records 200 user=dr.rao
+2026-12-15 02:17:43 INFO AD-DC01 system: service health check OK
+2026-12-15 02:17:44 INFO WEB-PORTAL system: service health check OK
+2026-12-15 02:17:49 INFO WEB-PORTAL auth: login success user=lab.tech1 src=10.0.0.58
+2026-12-15 02:17:54 INFO AD-DC01 auth: login success user=admin src=10.0.0.119
+2026-12-15 02:18:00 INFO HIS-DB01 auth: login success user=billing.sam src=10.0.0.104
+2026-12-15 02:18:04 WARN PACS-SRV auth: single failed login user=billing.sam src=10.0.0.184
+2026-12-15 02:18:08 ALERT BACKUP-SRV process: vssadmin delete shadows /all /quiet
+2026-12-15 02:18:09 INFO BILLING-PC-01 auth: login success user=lab.tech1 src=10.0.0.39
+2026-12-15 02:18:10 INFO DOC-PC-03 http: GET /patient/records 200 user=lab.tech1
+2026-12-15 02:18:15 INFO BILLING-PC-01 auth: logout user=billing.sam
+2026-12-15 02:18:20 INFO WEB-PORTAL backup: scheduled job completed
+2026-12-15 02:18:24 INFO PACS-SRV auth: login success user=lab.tech1 src=10.0.0.186
+2026-12-15 02:18:26 INFO WEB-PORTAL system: service health check OK
+2026-12-15 02:18:29 INFO WEB-PORTAL dns: query hospital-update.local resolved
+2026-12-15 02:18:35 INFO BILLING-PC-01 auth: login success user=billing.sam src=10.0.0.82
+2026-12-15 02:18:41 INFO BILLING-PC-01 backup: scheduled job completed
+2026-12-15 02:18:45 INFO PACS-SRV auth: login success user=dr.rao src=10.0.0.25
+2026-12-15 02:18:49 INFO BILLING-PC-01 auth: login success user=nurse.meena src=10.0.0.144
+2026-12-15 02:18:50 INFO AD-DC01 auth: logout user=lab.tech1
+2026-12-15 02:18:56 INFO BACKUP-SRV auth: login success user=admin src=10.0.0.172
+2026-12-15 02:19:00 INFO HIS-DB01 dns: query hospital-update.local resolved
+2026-12-15 02:19:03 INFO PACS-SRV backup: scheduled job completed
+2026-12-15 02:19:05 INFO WEB-PORTAL http: GET /patient/records 200 user=nurse.meena
+2026-12-15 02:19:08 INFO AD-DC01 dns: query hospital-update.local resolved
+2026-12-15 02:19:11 INFO NURSE-PC-12 auth: logout user=billing.sam
+2026-12-15 02:19:16 INFO AD-DC01 auth: logout user=dr.rao
+2026-12-15 02:19:22 INFO DOC-PC-03 dns: query hospital-update.local resolved
+2026-12-15 02:19:25 WARN DOC-PC-03 auth: single failed login user=admin src=10.0.0.91
+2026-12-15 02:19:26 INFO NURSE-PC-07 http: GET /patient/records 200 user=lab.tech1
+2026-12-15 02:19:30 INFO NURSE-PC-07 auth: login success user=dr.rao src=10.0.0.25
+2026-12-15 02:19:36 INFO NURSE-PC-12 auth: logout user=billing.sam
+2026-12-15 02:19:40 ALERT BACKUP-SRV backup: backup repository deleted
+2026-12-15 02:19:43 INFO BILLING-PC-01 http: GET /patient/records 200 user=admin
+2026-12-15 02:19:46 INFO PACS-SRV dns: query hospital-update.local resolved
+2026-12-15 02:19:48 INFO HIS-DB01 dns: query hospital-update.local resolved
+2026-12-15 02:19:52 WARN BACKUP-SRV auth: single failed login user=billing.sam src=10.0.0.157
+2026-12-15 02:19:56 INFO DOC-PC-03 system: service health check OK
+2026-12-15 02:20:01 INFO BILLING-PC-01 auth: login success user=billing.sam src=10.0.0.30
+2026-12-15 02:20:04 WARN WEB-PORTAL auth: single failed login user=lab.tech1 src=10.0.0.172
+2026-12-15 02:20:07 INFO NURSE-PC-12 auth: login success user=billing.sam src=10.0.0.155
+2026-12-15 02:20:08 INFO NURSE-PC-12 auth: login success user=admin src=10.0.0.56
+2026-12-15 02:20:10 INFO DOC-PC-03 dns: query hospital-update.local resolved
+2026-12-15 02:20:11 INFO WEB-PORTAL auth: login success user=billing.sam src=10.0.0.46
+2026-12-15 02:20:13 INFO AD-DC01 system: service health check OK
+2026-12-15 02:20:18 INFO BILLING-PC-01 dns: query hospital-update.local resolved
+2026-12-15 02:20:24 INFO BACKUP-SRV auth: login success user=dr.rao src=10.0.0.119
+2026-12-15 02:20:25 INFO BILLING-PC-01 dns: query hospital-update.local resolved
+2026-12-15 02:20:30 INFO BACKUP-SRV system: service health check OK
+2026-12-15 02:20:34 INFO BILLING-PC-01 auth: login success user=nurse.meena src=10.0.0.160
+2026-12-15 02:20:38 INFO BILLING-PC-01 dns: query hospital-update.local resolved
+2026-12-15 02:20:39 CRITICAL HIS-DB01 filesystem: 4,000 files renamed to .locked in 60s
+2026-12-15 02:20:41 INFO BACKUP-SRV system: service health check OK
+2026-12-15 02:20:45 INFO DOC-PC-03 dns: query hospital-update.local resolved
+2026-12-15 02:20:48 INFO NURSE-PC-07 dns: query hospital-update.local resolved
+2026-12-15 02:20:54 INFO AD-DC01 auth: login success user=lab.tech1 src=10.0.0.51
+2026-12-15 02:20:57 INFO NURSE-PC-07 backup: scheduled job completed
+2026-12-15 02:20:59 INFO NURSE-PC-12 backup: scheduled job completed
+2026-12-15 02:21:01 INFO PACS-SRV dns: query hospital-update.local resolved
+2026-12-15 02:21:07 INFO WEB-PORTAL system: service health check OK
+2026-12-15 02:21:12 INFO BILLING-PC-01 system: service health check OK
+2026-12-15 02:21:16 INFO WEB-PORTAL auth: login success user=billing.sam src=10.0.0.163
+2026-12-15 02:21:19 INFO DOC-PC-03 dns: query hospital-update.local resolved
+2026-12-15 02:21:22 INFO PACS-SRV auth: logout user=admin
+2026-12-15 02:21:26 INFO HIS-DB01 auth: login success user=admin src=10.0.0.75
+2026-12-15 02:21:27 WARN PACS-SRV auth: single failed login user=lab.tech1 src=10.0.0.154
+2026-12-15 02:21:32 INFO WEB-PORTAL system: service health check OK
+2026-12-15 02:21:38 INFO WEB-PORTAL auth: login success user=lab.tech1 src=10.0.0.168
+2026-12-15 02:21:40 INFO WEB-PORTAL backup: scheduled job completed
+2026-12-15 02:21:41 INFO PACS-SRV system: service health check OK
+2026-12-15 02:21:42 INFO NURSE-PC-07 auth: logout user=dr.rao
+2026-12-15 02:21:48 INFO WEB-PORTAL system: service health check OK
+2026-12-15 02:21:53 INFO BILLING-PC-01 http: GET /patient/records 200 user=admin
+2026-12-15 02:21:57 INFO BILLING-PC-01 system: service health check OK
+2026-12-15 02:22:03 WARN BILLING-PC-01 auth: single failed login user=dr.rao src=10.0.0.86
+2026-12-15 02:22:04 INFO BACKUP-SRV auth: logout user=admin
+2026-12-15 02:22:10 INFO NURSE-PC-07 dns: query hospital-update.local resolved
+2026-12-15 02:22:15 WARN NURSE-PC-07 auth: single failed login user=admin src=10.0.0.81
+2026-12-15 02:22:21 WARN BACKUP-SRV auth: single failed login user=nurse.meena src=10.0.0.154
+2026-12-15 02:22:27 INFO DOC-PC-03 auth: login success user=lab.tech1 src=10.0.0.98
+2026-12-15 02:22:33 INFO BILLING-PC-01 dns: query hospital-update.local resolved
+2026-12-15 02:22:39 INFO AD-DC01 dns: query hospital-update.local resolved
+2026-12-15 02:22:45 CRITICAL PACS-SRV filesystem: 2,500 files renamed to .locked in 45s
+2026-12-15 02:22:49 INFO BILLING-PC-01 auth: logout user=dr.rao
+2026-12-15 02:22:52 CRITICAL HIS-DB01 file: README_DECRYPT.txt created (ransom note)
+2026-12-15 02:22:54 INFO BILLING-PC-01 http: GET /patient/records 200 user=billing.sam
+2026-12-15 02:22:56 INFO NURSE-PC-07 http: GET /patient/records 200 user=dr.rao
+2026-12-15 02:22:57 INFO AD-DC01 auth: logout user=lab.tech1
+2026-12-15 02:23:03 INFO NURSE-PC-07 backup: scheduled job completed
+2026-12-15 02:23:05 INFO NURSE-PC-07 http: GET /patient/records 200 user=lab.tech1
+2026-12-15 02:23:11 INFO HIS-DB01 system: service health check OK
+2026-12-15 02:23:17 WARN NURSE-PC-12 auth: single failed login user=billing.sam src=10.0.0.158
+2026-12-15 02:23:20 INFO WEB-PORTAL dns: query hospital-update.local resolved
+2026-12-15 02:23:22 INFO WEB-PORTAL backup: scheduled job completed
+2026-12-15 02:23:28 INFO WEB-PORTAL auth: logout user=billing.sam
+2026-12-15 02:23:31 INFO BACKUP-SRV dns: query hospital-update.local resolved
+2026-12-15 02:23:35 INFO NURSE-PC-12 http: GET /patient/records 200 user=lab.tech1
+2026-12-15 02:23:38 INFO WEB-PORTAL auth: login success user=admin src=10.0.0.143
+2026-12-15 02:23:39 WARN AD-DC01 auth: single failed login user=dr.rao src=10.0.0.74
+2026-12-15 02:23:40 INFO NURSE-PC-07 dns: query hospital-update.local resolved
+2026-12-15 02:23:45 INFO BACKUP-SRV http: GET /patient/records 200 user=dr.rao
+2026-12-15 02:23:49 INFO HIS-DB01 backup: scheduled job completed
+2026-12-15 02:23:53 INFO BILLING-PC-01 auth: logout user=nurse.meena
+2026-12-15 02:23:54 INFO NURSE-PC-12 backup: scheduled job completed
+2026-12-15 02:23:55 INFO BILLING-PC-01 dns: query hospital-update.local resolved
+2026-12-15 02:23:56 INFO WEB-PORTAL backup: scheduled job completed
+2026-12-15 02:24:02 INFO WEB-PORTAL system: service health check OK
+2026-12-15 02:24:03 INFO DOC-PC-03 auth: login success user=nurse.meena src=10.0.0.40
+2026-12-15 02:24:08 WARN AD-DC01 auth: single failed login user=billing.sam src=10.0.0.30
+2026-12-15 02:24:11 INFO DOC-PC-03 http: GET /patient/records 200 user=dr.rao
+2026-12-15 02:24:13 INFO WEB-PORTAL system: service health check OK
+2026-12-15 02:24:17 INFO AD-DC01 auth: logout user=dr.rao
+2026-12-15 02:24:22 INFO NURSE-PC-12 auth: logout user=nurse.meena
+2026-12-15 02:24:26 INFO BILLING-PC-01 auth: login success user=nurse.meena src=10.0.0.148
+2026-12-15 02:24:30 INFO PACS-SRV http: GET /patient/records 200 user=lab.tech1
+2026-12-15 02:24:31 INFO AD-DC01 auth: logout user=lab.tech1
+2026-12-15 02:24:36 INFO BACKUP-SRV auth: login success user=billing.sam src=10.0.0.13
+2026-12-15 02:24:42 INFO BILLING-PC-01 system: service health check OK
+2026-12-15 02:24:43 INFO PACS-SRV backup: scheduled job completed
+2026-12-15 02:24:49 WARN PACS-SRV auth: single failed login user=lab.tech1 src=10.0.0.190
+2026-12-15 02:24:52 INFO HIS-DB01 http: GET /patient/records 200 user=admin
+2026-12-15 02:24:55 INFO NURSE-PC-07 dns: query hospital-update.local resolved
+2026-12-15 02:24:59 WARN NURSE-PC-07 auth: single failed login user=nurse.meena src=10.0.0.18
+2026-12-15 02:25:05 INFO WEB-PORTAL dns: query hospital-update.local resolved
+2026-12-15 02:25:07 INFO NURSE-PC-12 auth: login success user=dr.rao src=10.0.0.82
+2026-12-15 02:25:10 INFO BACKUP-SRV auth: logout user=lab.tech1
+2026-12-15 02:25:13 INFO NURSE-PC-12 auth: login success user=admin src=10.0.0.93
+2026-12-15 02:25:14 INFO BILLING-PC-01 dns: query hospital-update.local resolved
+2026-12-15 02:25:17 INFO BACKUP-SRV system: service health check OK
+2026-12-15 02:25:20 INFO WEB-PORTAL http: GET /patient/records 200 user=billing.sam
+2026-12-15 02:25:25 INFO PACS-SRV backup: scheduled job completed
+2026-12-15 02:25:29 INFO NURSE-PC-07 auth: logout user=lab.tech1
+2026-12-15 02:25:32 INFO PACS-SRV auth: login success user=admin src=10.0.0.171
+2026-12-15 02:25:35 INFO WEB-PORTAL backup: scheduled job completed
+2026-12-15 02:25:39 INFO WEB-PORTAL http: GET /patient/records 200 user=admin
+2026-12-15 02:25:40 WARN BILLING-PC-01 auth: single failed login user=lab.tech1 src=10.0.0.113
+2026-12-15 02:25:43 WARN HIS-DB01 auth: single failed login user=dr.rao src=10.0.0.173
+2026-12-15 02:25:49 INFO BILLING-PC-01 system: service health check OK
+2026-12-15 02:25:55 INFO HIS-DB01 http: GET /patient/records 200 user=nurse.meena
+2026-12-15 02:26:01 INFO WEB-PORTAL dns: query hospital-update.local resolved
+2026-12-15 02:26:02 INFO BILLING-PC-01 http: GET /patient/records 200 user=admin
+2026-12-15 02:26:07 INFO NURSE-PC-07 auth: login success user=billing.sam src=10.0.0.96
+2026-12-15 02:26:10 INFO PACS-SRV system: service health check OK
+2026-12-15 02:26:15 INFO BACKUP-SRV backup: scheduled job completed
+2026-12-15 02:26:18 INFO PACS-SRV http: GET /patient/records 200 user=dr.rao
+2026-12-15 02:26:20 INFO AD-DC01 system: service health check OK
+2026-12-15 02:26:21 INFO DOC-PC-03 backup: scheduled job completed
+2026-12-15 02:26:26 INFO WEB-PORTAL backup: scheduled job completed
+2026-12-15 02:26:28 INFO PACS-SRV dns: query hospital-update.local resolved
+2026-12-15 02:26:34 INFO PACS-SRV system: service health check OK
+2026-12-15 02:26:37 WARN PACS-SRV auth: single failed login user=lab.tech1 src=10.0.0.140
+2026-12-15 02:26:40 INFO NURSE-PC-07 backup: scheduled job completed
+2026-12-15 02:26:45 INFO PACS-SRV http: GET /patient/records 200 user=nurse.meena
+2026-12-15 02:26:47 INFO WEB-PORTAL dns: query hospital-update.local resolved
+2026-12-15 02:26:52 INFO BILLING-PC-01 auth: logout user=billing.sam
+2026-12-15 02:26:54 INFO PACS-SRV auth: logout user=dr.rao
+2026-12-15 02:26:58 WARN WEB-PORTAL auth: single failed login user=lab.tech1 src=10.0.0.107
+2026-12-15 02:27:02 INFO PACS-SRV dns: query hospital-update.local resolved
+2026-12-15 02:27:08 INFO WEB-PORTAL auth: login success user=billing.sam src=10.0.0.176
+2026-12-15 02:27:13 INFO NURSE-PC-07 backup: scheduled job completed
+2026-12-15 02:27:18 INFO NURSE-PC-07 http: GET /patient/records 200 user=billing.sam
+2026-12-15 02:27:19 ALERT HIS-DB01 network: 2.3GB outbound to 185.220.101.47 port 443
+2026-12-15 02:27:20 INFO NURSE-PC-07 auth: logout user=admin
+2026-12-15 02:27:22 INFO NURSE-PC-12 backup: scheduled job completed
+2026-12-15 02:27:25 INFO PACS-SRV dns: query hospital-update.local resolved
+2026-12-15 02:27:31 INFO DOC-PC-03 auth: logout user=nurse.meena
+2026-12-15 02:27:34 INFO AD-DC01 auth: logout user=dr.rao
+2026-12-15 02:27:40 INFO NURSE-PC-07 http: GET /patient/records 200 user=nurse.meena
+2026-12-15 02:27:45 WARN BILLING-PC-01 auth: single failed login user=lab.tech1 src=10.0.0.12
+2026-12-15 02:27:46 INFO HIS-DB01 auth: login success user=lab.tech1 src=10.0.0.69
+2026-12-15 02:27:52 INFO BACKUP-SRV http: GET /patient/records 200 user=lab.tech1
+2026-12-15 02:27:53 INFO AD-DC01 system: service health check OK
+2026-12-15 02:27:56 INFO NURSE-PC-12 system: service health check OK
+2026-12-15 02:28:00 INFO HIS-DB01 auth: login success user=nurse.meena src=10.0.0.114
+2026-12-15 02:28:04 INFO WEB-PORTAL system: service health check OK
+2026-12-15 02:28:09 INFO BILLING-PC-01 http: GET /patient/records 200 user=admin
+2026-12-15 02:28:12 INFO NURSE-PC-07 system: service health check OK
+2026-12-15 02:28:17 INFO BILLING-PC-01 auth: login success user=nurse.meena src=10.0.0.121
+2026-12-15 02:28:18 INFO WEB-PORTAL backup: scheduled job completed
+2026-12-15 02:28:19 INFO DOC-PC-03 auth: login success user=billing.sam src=10.0.0.159
+2026-12-15 02:28:23 INFO NURSE-PC-07 http: GET /patient/records 200 user=admin
+2026-12-15 02:28:29 INFO NURSE-PC-12 backup: scheduled job completed
+2026-12-15 02:28:34 INFO WEB-PORTAL system: service health check OK
+2026-12-15 02:28:35 INFO BACKUP-SRV auth: login success user=lab.tech1 src=10.0.0.119
+2026-12-15 02:28:37 INFO BILLING-PC-01 http: GET /patient/records 200 user=dr.rao
+2026-12-15 02:28:40 INFO WEB-PORTAL system: service health check OK
+2026-12-15 02:28:41 INFO PACS-SRV dns: query hospital-update.local resolved
+2026-12-15 02:28:44 WARN BILLING-PC-01 auth: single failed login user=billing.sam src=10.0.0.95
+2026-12-15 02:28:45 INFO HIS-DB01 system: service health check OK
+2026-12-15 02:28:47 INFO AD-DC01 backup: scheduled job completed
+2026-12-15 02:28:51 INFO WEB-PORTAL auth: logout user=lab.tech1
+2026-12-15 02:28:56 WARN PACS-SRV auth: single failed login user=nurse.meena src=10.0.0.26
+2026-12-15 02:29:00 INFO BILLING-PC-01 backup: scheduled job completed
+2026-12-15 02:29:02 INFO AD-DC01 http: GET /patient/records 200 user=billing.sam
+2026-12-15 02:29:03 INFO HIS-DB01 auth: login success user=nurse.meena src=10.0.0.184
+2026-12-15 02:29:06 INFO WEB-PORTAL dns: query hospital-update.local resolved
+2026-12-15 02:29:08 INFO AD-DC01 auth: logout user=nurse.meena
+2026-12-15 02:29:13 INFO NURSE-PC-07 backup: scheduled job completed
+2026-12-15 02:29:19 INFO DOC-PC-03 dns: query hospital-update.local resolved
+2026-12-15 02:29:24 INFO AD-DC01 dns: query hospital-update.local resolved
+2026-12-15 02:29:30 INFO DOC-PC-03 auth: logout user=billing.sam
+2026-12-15 02:29:33 INFO PACS-SRV backup: scheduled job completed
+2026-12-15 02:29:36 INFO HIS-DB01 dns: query hospital-update.local resolved
+2026-12-15 02:29:39 WARN NURSE-PC-12 auth: single failed login user=dr.rao src=10.0.0.151
+2026-12-15 02:29:43 INFO AD-DC01 http: GET /patient/records 200 user=lab.tech1
